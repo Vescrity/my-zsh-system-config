@@ -5,6 +5,8 @@ unalias insecssh
 unalias insecscp
 unset watch
 
+unsetopt sharehistory
+
 alias help='run-help'
 
 # http://zsh.sourceforge.net/Doc/Release/Zsh-Line-Editor.html

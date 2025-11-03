@@ -1,0 +1,9 @@
+prompt_vescrity_setup() {
+    prompt_opts=(cr percent sp)
+	PS1="
+╭─ %B%F{cyan}%n%f@%F{magenta}%m%f %F{green}%~%b%f
+╰> "
+    RPS1="%B%K{#3636ff}J%k %j  %K{red}E%k %?  %F{green}%*%f %F{yellow}%D{%Y-%m-%d}%f%b"
+    prompt_cleanup unset RPS1
+}
+

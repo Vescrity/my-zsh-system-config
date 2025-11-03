@@ -1,13 +1,12 @@
-pkgname=vescrity-zsh-local
-pkgver="0.1.1"
+pkgname=vescrity-zsh-config
+pkgver="0.1.4"
 pkgrel=1
-pkgdesc='zsh.local, for grml-zsh'
+pkgdesc='zsh config for grml-zsh'
 arch=(any)
 depends=(
     grml-zsh-config
 )
-optdepends=(
-)
+optdepends=()
 makedepends=()
 conflicts=()
 source=()
@@ -21,7 +20,8 @@ build() {
 }
 
 package() {
-  echo ${srcdir}
   install -d "${pkgdir}/etc/zsh/"
   install -Dm644 "${srcdir}/zshrc.local" "${pkgdir}/etc/zsh/zshrc.local"
+  install -d "${pkgdir}/usr/share/zsh/"
+  cp -r "${srcdir}/functions" "${pkgdir}/usr/share/zsh"
 }
