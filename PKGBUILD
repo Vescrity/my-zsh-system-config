@@ -1,10 +1,12 @@
 pkgname=vescrity-zsh-config
-pkgver="0.1.4"
+pkgver="0.1.9"
 pkgrel=1
 pkgdesc='zsh config for grml-zsh'
 arch=(any)
 depends=(
     grml-zsh-config
+    zsh-autosuggestions
+    zsh-syntax-highlighting
 )
 optdepends=()
 makedepends=()

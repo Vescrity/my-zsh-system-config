@@ -1,9 +1,27 @@
 prompt_vescrity_setup() {
-    prompt_opts=(cr percent sp)
-	PS1="
-╭─ %B%F{cyan}%n%f@%F{magenta}%m%f %F{green}%~%b%f
-╰> "
-    RPS1="%B%K{#3636ff}J%k %j  %K{red}E%k %?  %F{green}%*%f %F{yellow}%D{%Y-%m-%d}%f%b"
-    prompt_cleanup unset RPS1
-}
+    autoload -Uz vcs_info
+    autoload -Uz add-zsh-hook
+    
+    zstyle ':vcs_info:*' enable git
+    zstyle ':vcs_info:git:*' formats '%F{cyan}(%b)%f'
+    zstyle ':vcs_info:git:*' actionformats '%F{cyan}(%b|%a)%f'
 
+    
+    add-zsh-hook precmd vcs_info
+
+    prompt_opts=(percent subst)
+    
+    ERR=$'%{\e[1000G%}%{\e[24D%}%F{white}%K{red}E%f%k %?'
+    JOB=$'%{\e[1000G%}%{\e[29D%}%F{white}%K{blue}J%f%k %j'
+    TIM=$'%{\e[1000G%}%{\e[18D%}%F{green}%*%f %F{yellow}%D{%Y-%m-%d}'
+    HED=$'%{\e[0G%}'
+    
+    PSR="%B%f${JOB}${ERR}${TIM}${HED}%f%b"
+    
+    PS1="
+${PSR}╭─ %B%F{green}%~%b%f \${vcs_info_msg_0_}
+╰> "
+    RPS1="%B%F{cyan}%n%f@%F{magenta}%m%f"
+    
+    prompt_cleanup unset RPS1 vcs_info_msg_0_
+}
